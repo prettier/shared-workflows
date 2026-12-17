@@ -5,8 +5,8 @@ on:
     inputs:
       script:
         description: The script to fix code
-        default: |
-          yarn
+        default: |-
+          yarn --no-immutable
           yarn fix || true
         type: string
 
@@ -29,3 +29,4 @@ jobs:
         uses: autofix-ci/action@v1
         with:
           commit-message: "Apply automated changes"
+          fail-fast: false
