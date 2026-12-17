@@ -3,10 +3,6 @@ name: Run automated fix
 on:
   workflow_call:
     inputs:
-      repository:
-        description: The repository to run this action on, prevent actions from running on forks unless intended.
-        required: true
-        type: string
       script:
         description: The script to fix code
         default: |
@@ -16,15 +12,15 @@ on:
 
 jobs:
   fix:
-    if: github.repository == inputs.repository
+    if: ${{ !github.event.repository.fork }}
     name: Run automated fix
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
 
       - name: Run fix script
         run: ${{ inputs.script }}

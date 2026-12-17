@@ -14,12 +14,14 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+permissions: {}
+
 jobs:
   fix:
+    if: ${{ !github.event.repository.fork }}
     name: Run automated fix
     uses: prettier/shared-workflows/.github/workflows/automated-fix.yml@main
     with:
-      repository: prettier/prettier
       script: |
         yarn
         yarn fix || true
